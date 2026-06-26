@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>초고속 비즈니스 리서치 자동화 마스터클래스</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Pretendard:wght@300;400;500;600;700;800;900&display=swap');
+        
+        body {
+            font-family: 'Pretendard', 'Plus Jakarta Sans', sans-serif;
+            background-color: #030712;
+            color: #f3f4f6;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 50%, #8b5cf6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .gradient-border {
+            position: relative;
+        }
+        .gradient-border::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: 1rem;
+            padding: 1.5px;
+            background: linear-gradient(135deg, rgba(96, 165, 250, 0.4), rgba(139, 92, 246, 0.2));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+        }
+
+        @keyframes pulse-slow {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 0.6; transform: scale(1.05); }
+        }
+        .animate-pulse-slow {
+            animation: pulse-slow 8s infinite ease-in-out;
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            900: '#1e3a8a',
+                            dark: '#030712',
+                            card: '#0b1329',
+                            cardBorder: '#1e293b'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="overflow-x-hidden">
+
+    <!-- Background Ambient Glows -->
+    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-[800px] overflow-hidden pointer-events-none z-0">
+        <div class="absolute -top-[20%] left-[10%] w-[500px] h-[500px] rounded-full bg-blue-600/20 blur-[120px] animate-pulse-slow"></div>
+        <div class="absolute top-[20%] right-[5%] w-[450px] h-[450px] rounded-full bg-purple-600/15 blur-[100px] animate-pulse-slow" style="animation-delay: 2s;"></div>
+    </div>
+
+    <!-- Header/Nav -->
+    <nav class="sticky top-0 z-50 backdrop-blur-md bg-brand-dark/80 border-b border-gray-800/60 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="bg-gradient-to-tr from-blue-600 to-purple-600 p-2.5 rounded-xl shadow-lg shadow-blue-500/20">
+                    <i class="fa-solid fa-bolt-lightning text-white text-lg"></i>
+                </div>
+                <span class="text-lg font-black tracking-tight bg-gradient-to-r from-white to-gray-300 bg-clip-text text-transparent">RESEARCH AUTO</span>
+            </div>
+            <div class="hidden md:flex items-center space-x-8 text-sm font-medium text-gray-400">
+                <a href="#problem" class="hover:text-white transition-colors">기존의 문제</a>
+                <a href="#curriculum" class="hover:text-white transition-colors">교육 커리큘럼</a>
+                <a href="#calculator" class="hover:text-white transition-colors">시간 절약 계산기</a>
+                <a href="#faq" class="hover:text-white transition-colors">자주 묻는 질문</a>
+            </div>
+            <div>
+                <a href="#apply" class="relative group inline-flex items-center justify-center p-0.5 mb-2 me-2 overflow-hidden text-sm font-semibold text-white rounded-full group bg-gradient-to-br from-blue-600 to-purple-500 group-hover:from-blue-600 group-hover:to-purple-500 hover:text-white focus:ring-4 focus:outline-none focus:ring-blue-800">
+                    <span class="relative px-6 py-2 transition-all ease-in duration-75 bg-brand-dark rounded-full group-hover:bg-opacity-0">
+                        수강 신청하기
+                    </span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative pt-12 pb-24 px-6 md:pt-20 md:pb-32 overflow-hidden">
+        <div class="max-w-5xl mx-auto text-center relative z-10">
+            <!-- Badge -->
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/30 text-blue-400 text-xs font-semibold mb-8 animate-bounce">
+                <span class="w-2 h-2 rounded-full bg-blue-400 animate-ping"></span>
+                실무 패러다임을 바꿀 단 2시간의 혁신 세션
+            </div>
+            
+            <h1 class="text-4xl sm:text-5xl md:text-7xl font-extrabold tracking-tight text-white mb-8 leading-[1.15] md:leading-[1.15]">
+                아직도 직접 구글링 하십니까?<br>
+                <span class="gradient-text font-black">AI가 24시간 분석하고 보고서까지 자동 작성합니다.</span>
+            </h1>
+            
+            <p class="text-lg md:text-2xl text-gray-400 max-w-3xl mx-auto mb-12 font-normal leading-relaxed">
+                정보 수집, 경쟁사 모니터링, 문서화까지 단 1초도 낭비하지 마세요.<br class="hidden md:block">
+                수십 장의 고퀄리티 시장 조사 보고서가 자동으로 찍혀 나오는 기적을 경험해보세요.
+            </p>
+
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                <a href="#apply" class="w-full sm:w-auto px-8 py-4 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 text-white font-bold rounded-xl shadow-lg shadow-blue-500/25 transition-all transform hover:-translate-y-0.5 text-center flex items-center justify-center gap-2 text-lg">
+                    <span>무료 안내 자료집 & 참가 신청</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+                <a href="#calculator" class="w-full sm:w-auto px-8 py-4 bg-gray-800/80 hover:bg-gray-700/80 text-gray-300 font-semibold rounded-xl border border-gray-700 transition text-center text-lg">
+                    나의 예상 절감 시간 계산기
+                </a>
+            </div>
+
+            <!-- Social Proof / Stats Grid -->
+            <div class="mt-20 pt-10 border-t border-gray-800/60 max-w-4xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+                <div>
+                    <div class="text-3xl md:text-4xl font-extrabold text-white">94%</div>
+                    <div class="text-xs md:text-sm text-gray-500 mt-1">리서치 소요 시간 감소</div>
+                </div>
+                <div>
+                    <div class="text-3xl md:text-4xl font-extrabold text-white">100%</div>
+                    <div class="text-xs md:text-sm text-gray-500 mt-1">정밀 자동 수집 성공률</div>
+                </div>
+                <div>
+                    <div class="text-3xl md:text-4xl font-extrabold text-white">2.5시간</div>
+                    <div class="text-xs md:text-sm text-gray-500 mt-1">평균 시스템 구축 소요</div>
+                </div>
+                <div>
+                    <div class="text-3xl md:text-4xl font-extrabold text-white">1,200명+</div>
+                    <div class="text-xs md:text-sm text-gray-500 mt-1">현직 대기업/기획자 수강생</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem Agitation Section -->
+    <section id="problem" class="py-24 px-6 bg-brand-dark relative border-t border-gray-900">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-16">
+                <span class="text-blue-500 font-bold tracking-widest uppercase text-xs">WHY THIS CLASS</span>
+                <h2 class="text-3xl md:text-5xl font-extrabold text-white mt-2">우리의 업무는 정말 가치 있는 곳에 쓰이고 있나요?</h2>
+                <p class="text-gray-400 mt-4 max-w-2xl mx-auto">전체 업무 시간의 60% 이상을 "자료 수집과 짜깁기"에 낭비하고 있다면 반드시 혁신이 필요합니다.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Bad case -->
+                <div class="p-8 rounded-2xl bg-red-950/20 border border-red-900/40 relative overflow-hidden group">
+                    <div class="absolute -right-8 -bottom-8 text-red-900/10 text-9xl font-bold group-hover:scale-110 transition-transform"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="bg-red-500/20 text-red-400 p-3 rounded-xl"><i class="fa-solid fa-hourglass-half"></i></div>
+                        <h3 class="text-xl font-bold text-white">전통적인 수동 리서치</h3>
+                    </div>
+                    <ul class="space-y-4 text-gray-300 relative z-10">
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-xmark text-red-500 mt-1"></i>
+                            <span>매일 수십 개의 사이트를 북마크하고 하나씩 손수 뒤져보기</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-xmark text-red-500 mt-1"></i>
+                            <span>단순 복사 붙여넣기로 채워진 의미 없는 수십 장의 메모 데이터들</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-xmark text-red-500 mt-1"></i>
+                            <span>보고서 포맷(PPT, 워드)을 맞추기 위해 쏟아붓는 야근 시간</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Good case -->
+                <div class="p-8 rounded-2xl bg-blue-950/25 border border-blue-800/40 relative overflow-hidden group">
+                    <div class="absolute -right-8 -bottom-8 text-blue-900/10 text-9xl font-bold group-hover:scale-110 transition-transform"><i class="fa-solid fa-circle-check"></i></div>
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="bg-blue-500/20 text-blue-400 p-3 rounded-xl"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                        <h3 class="text-xl font-bold text-white">지능형 자동 리서치 파이프라인</h3>
+                    </div>
+                    <ul class="space-y-4 text-gray-300 relative z-10">
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-check text-blue-400 mt-1"></i>
+                            <span>가상 비서들이 백그라운드에서 실시간으로 완벽 타겟 정보 자동 수집</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-check text-blue-400 mt-1"></i>
+                            <span>노이즈는 제거하고, 오직 연관성 높은 자료만 지능적으로 구조화</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-check text-blue-400 mt-1"></i>
+                            <span>원하는 프레임워크 기반의 슬라이드 보고서로 원클릭 템플릿 출력</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Calculator Section -->
+    <section id="calculator" class="py-24 px-6 bg-slate-950 border-t border-slate-900 relative">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-12">
+                <span class="text-purple-500 font-bold tracking-widest uppercase text-xs">TIME IS MONEY</span>
+                <h2 class="text-3xl md:text-4xl font-extrabold text-white mt-2">나의 리서치 시간 절감 시뮬레이터</h2>
+                <p class="text-gray-400 mt-4">매주 리서치에 투자하는 시간과 시간당 나의 가치를 입력해보세요.</p>
+            </div>
+
+            <div class="bg-brand-card border border-brand-cardBorder p-8 rounded-2xl shadow-2xl">
+                <div class="grid md:grid-cols-2 gap-8 mb-8">
+                    <!-- Inputs -->
+                    <div class="space-y-6">
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-300 mb-2">
+                                1주일 평균 자료 조사 시간 <span class="text-blue-400 font-bold" id="hoursVal">10시간</span>
+                            </label>
+                            <input type="range" id="hoursRange" min="2" max="40" value="10" class="w-full h-2 bg-gray-800 rounded-lg appearance-none cursor-pointer accent-blue-500">
+                            <div class="flex justify-between text-xs text-gray-500 mt-1">
+                                <span>2시간</span>
+                                <span>40시간</span>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-300 mb-2">
+                                나의 대략적인 시간당 가치 (시급) <span class="text-blue-400 font-bold" id="rateVal">30,000원</span>
+                            </label>
+                            <input type="range" id="rateRange" min="10000" max="150000" step="5000" value="30000" class="w-full h-2 bg-gray-800 rounded-lg appearance-none cursor-pointer accent-blue-500">
+                            <div class="flex justify-between text-xs text-gray-500 mt-1">
+                                <span>10,000원</span>
+                                <span>150,000원</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Outputs -->
+                    <div class="bg-gray-950/60 p-6 rounded-xl border border-gray-800/80 flex flex-col justify-between">
+                        <div>
+                            <div class="text-sm text-gray-400">자동화 구축 후 매년 확보할 수 있는 가치</div>
+                            <div class="text-4xl font-extrabold text-white mt-2 gradient-text" id="totalSavings">0원</div>
+                        </div>
+                        <div class="mt-4 pt-4 border-t border-gray-800/60 text-sm text-gray-400">
+                            <div class="flex justify-between mb-1">
+                                <span>매년 아끼게 되는 시간:</span>
+                                <span class="font-bold text-white" id="savedHours">0시간</span>
+                            </div>
+                            <p class="text-xs text-blue-400/80 mt-2">* 매주 투자하는 리서치 시간의 평균 90% 이상이 자동 단축됩니다.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Curriculum Section -->
+    <section id="curriculum" class="py-24 px-6 bg-brand-dark border-t border-slate-900">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-16">
+                <span class="text-blue-500 font-bold tracking-widest uppercase text-xs">CURRICULUM</span>
+                <h2 class="text-3xl md:text-5xl font-extrabold text-white mt-2">시간을 압축하는 핵심 자동화 3단계</h2>
+                <p class="text-gray-400 mt-4 max-w-2xl mx-auto">도구 사용법을 넘어 스스로 작동하는 업무 구조를 만드는 원스톱 마스터 설계입니다.</p>
+            </div>
+
+            <div class="space-y-8 relative">
+                <!-- Timeline connection line -->
+                <div class="absolute left-6 md:left-1/2 top-4 bottom-4 w-[2px] bg-gradient-to-b from-blue-500 to-purple-500 opacity-20 hidden md:block"></div>
+
+                <!-- Part 1 -->
+                <div class="flex flex-col md:flex-row items-stretch gap-6 relative">
+                    <div class="md:w-1/2 flex md:justify-end items-center">
+                        <div class="w-full md:max-w-md p-8 bg-brand-card/70 border border-brand-cardBorder rounded-2xl relative hover:border-blue-500/50 transition-all duration-300">
+                            <div class="absolute -top-3 left-6 bg-blue-600 text-white text-xs font-bold px-3 py-1 rounded-full uppercase">1단계 (30분)</div>
+                            <h3 class="text-xl font-bold text-white mt-2 mb-4">비즈니스 목표 지능화 및 지표 정렬</h3>
+                            <p class="text-gray-400 leading-relaxed text-sm">
+                                단순 나열식의 조사가 아닌, 비즈니스의 최종 목표와 실질적인 프로젝트, 세부 액션까지 자동으로 이어지는 지식 동기화 운영체제를 세팅합니다.
+                            </p>
+                            <div class="mt-4 pt-4 border-t border-gray-800/80 flex items-center gap-2 text-xs text-blue-400 font-semibold">
+                                <i class="fa-solid fa-circle-play"></i> 업무 계층 설계 및 자동 맵핑 원리 학습
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Center Timeline point -->
+                    <div class="hidden md:flex justify-center items-center z-10">
+                        <div class="w-10 h-10 rounded-full bg-blue-500 border-4 border-brand-dark flex items-center justify-center text-white text-sm font-bold shadow-lg shadow-blue-500/20">1</div>
+                    </div>
+                    <div class="md:w-1/2 hidden md:block"></div>
+                </div>
+
+                <!-- Part 2 -->
+                <div class="flex flex-col md:flex-row items-stretch gap-6 relative">
+                    <div class="md:w-1/2 hidden md:block"></div>
+                    <!-- Center Timeline point -->
+                    <div class="hidden md:flex justify-center items-center z-10">
+                        <div class="w-10 h-10 rounded-full bg-purple-500 border-4 border-brand-dark flex items-center justify-center text-white text-sm font-bold shadow-lg shadow-purple-500/20">2</div>
+                    </div>
+                    <div class="md:w-1/2 flex items-center">
+                        <div class="w-full md:max-w-md p-8 bg-brand-card/70 border border-brand-cardBorder rounded-2xl relative hover:border-purple-500/50 transition-all duration-300">
+                            <div class="absolute -top-3 left-6 bg-purple-600 text-white text-xs font-bold px-3 py-1 rounded-full uppercase">2단계 (60분)</div>
+                            <h3 class="text-xl font-bold text-white mt-2 mb-4">24/7 백그라운드 AI 리서치 팀 가동</h3>
+                            <p class="text-gray-400 leading-relaxed text-sm">
+                                사용자가 잠든 동안에도 글로벌 시장의 실시간 웹 데이터, 타겟 뉴스피드, 경쟁사 행보를 완벽하게 모니터링하여 가공 전단계 데이터로 가두는 가상 리서치 에이전트를 가동합니다.
+                            </p>
+                            <div class="mt-4 pt-4 border-t border-gray-800/80 flex items-center gap-2 text-xs text-purple-400 font-semibold">
+                                <i class="fa-solid fa-circle-play"></i> 마켓 스크래핑 파이프라인 연동 & 자동 데이터 정제
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Part 3 -->
+                <div class="flex flex-col md:flex-row items-stretch gap-6 relative">
+                    <div class="md:w-1/2 flex md:justify-end items-center">
+                        <div class="w-full md:max-w-md p-8 bg-brand-card/70 border border-brand-cardBorder rounded-2xl relative hover:border-blue-500/50 transition-all duration-300">
+                            <div class="absolute -top-3 left-6 bg-blue-600 text-white text-xs font-bold px-3 py-1 rounded-full uppercase">3단계 (30분)</div>
+                            <h3 class="text-xl font-bold text-white mt-2 mb-4">원클릭 프리젠테이션 보고서 자동 산출</h3>
+                            <p class="text-gray-400 leading-relaxed text-sm">
+                                수집되고 논증된 모든 고화질 비즈니스 정보와 문헌 자료를 바탕으로, 실무 회의나 의사결정 테이블에 즉시 올릴 수 있는 슬라이드 형태의 보고서로 즉시 자동 렌더링을 지시합니다.
+                            </p>
+                            <div class="mt-4 pt-4 border-t border-gray-800/80 flex items-center gap-2 text-xs text-blue-400 font-semibold">
+                                <i class="fa-solid fa-circle-play"></i> 지식 베이스 구축과 실무 프레젠테이션화 가이드
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Center Timeline point -->
+                    <div class="hidden md:flex justify-center items-center z-10">
+                        <div class="w-10 h-10 rounded-full bg-blue-500 border-4 border-brand-dark flex items-center justify-center text-white text-sm font-bold shadow-lg shadow-blue-500/20">3</div>
+                    </div>
+                    <div class="md:w-1/2 hidden md:block"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Target Audience (Benefits) Section -->
+    <section class="py-24 px-6 bg-slate-950 border-y border-gray-900">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-16">
+                <span class="text-blue-500 font-bold tracking-widest uppercase text-xs">WHO IS THIS FOR</span>
+                <h2 class="text-3xl md:text-4xl font-extrabold text-white mt-2">이런 비즈니스 상황에 직면해 있다면 필수입니다</h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-brand-card border border-brand-cardBorder p-8 rounded-2xl transition-all duration-300 hover:-translate-y-1">
+                    <div class="text-blue-400 text-3xl mb-4"><i class="fa-solid fa-chart-line"></i></div>
+                    <h3 class="text-lg font-bold text-white mb-2">기획자 및 컨설턴트</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">경쟁사 트렌드 변화나 시장의 미세한 움직임을 매 시간 트래킹하고 완벽한 시장 진단 문서를 자동 발행해야 하는 분</p>
+                </div>
+                <div class="bg-brand-card border border-brand-cardBorder p-8 rounded-2xl transition-all duration-300 hover:-translate-y-1">
+                    <div class="text-purple-400 text-3xl mb-4"><i class="fa-solid fa-briefcase"></i></div>
+                    <h3 class="text-lg font-bold text-white mb-2">1인 창업가 및 C-Level</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">최소한의 리소스로 전담 리서치 직원을 둔 것과 똑같은 퍼포먼스를 내며 중요한 의사결정 전략에만 집중하고 싶은 분</p>
+                </div>
+                <div class="bg-brand-card border border-brand-cardBorder p-8 rounded-2xl transition-all duration-300 hover:-translate-y-1">
+                    <div class="text-emerald-400 text-3xl mb-4"><i class="fa-solid fa-graduation-cap"></i></div>
+                    <h3 class="text-lg font-bold text-white mb-2">학회 및 연구원</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">방대한 국내외 시장 논문과 통계 지표, 문헌 빅데이터를 체계적으로 수집 분류하여 빠르게 결과물을 정리하고 싶은 분</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonial Section -->
+    <section class="py-24 px-6 bg-brand-dark">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-16">
+                <span class="text-blue-500 font-bold tracking-widest uppercase text-xs">STUDENT REVIEWS</span>
+                <h2 class="text-3xl md:text-4xl font-extrabold text-white mt-2">먼저 업무 효율을 극대화시킨 수강생 한마디</h2>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-brand-card border border-brand-cardBorder p-8 rounded-2xl flex flex-col justify-between">
+                    <div>
+                        <div class="flex text-yellow-400 gap-1 mb-4">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-gray-300 text-sm leading-relaxed mb-6">
+                            "매일 경쟁사 보도자료와 해외 아티클 서칭에 오전 시간 전부를 버리던 사람입니다. 이 시스템을 도입한 후 아침에 출근하면 AI가 이미 핵심 분석이 완료된 예쁜 슬라이드를 제 메신저로 쏴줍니다. 완전히 새로운 세상입니다."
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-blue-600 flex items-center justify-center text-white font-bold text-sm">김</div>
+                        <div>
+                            <div class="text-sm font-bold text-white">김민수 님</div>
+                            <div class="text-xs text-gray-500">대기업 전략기획 본부, 7년차</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-brand-card border border-brand-cardBorder p-8 rounded-2xl flex flex-col justify-between">
+                    <div>
+                        <div class="flex text-yellow-400 gap-1 mb-4">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-gray-300 text-sm leading-relaxed mb-6">
+                            "정말 강력한 강의입니다. 특정 기술을 띄우는 것이 아니라, 업무가 자동 분류되고 정제되는 지식 설계 메커니즘을 알려주기 때문에 바로 현업에 적용했습니다. 1인 창업가로서 시간 확보에 최고의 구세주였습니다."
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-purple-600 flex items-center justify-center text-white font-bold text-sm">박</div>
+                        <div>
+                            <div class="text-sm font-bold text-white">박지혜 대표님</div>
+                            <div class="text-xs text-gray-500">글로벌 커머스 1인 스타트업 대표</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="py-24 px-6 bg-slate-950 border-t border-slate-900">
+        <div class="max-w-3xl mx-auto">
+            <div class="text-center mb-16">
+                <span class="text-blue-400 font-bold tracking-widest uppercase text-xs">FREQUENTLY ASKED QUESTIONS</span>
+                <h2 class="text-3xl md:text-4xl font-extrabold text-white mt-2">자주 묻는 질문</h2>
+            </div>
+
+            <div class="space-y-4">
+                <!-- Accordion 1 -->
+                <div class="border border-brand-cardBorder bg-brand-card rounded-xl overflow-hidden transition-all duration-300">
+                    <button class="w-full text-left p-6 flex justify-between items-center focus:outline-none" onclick="toggleFaq(this)">
+                        <span class="font-semibold text-white">코딩이나 복잡한 프로그래밍 지식이 필요한가요?</span>
+                        <i class="fa-solid fa-chevron-down text-gray-400 transition-transform duration-300"></i>
+                    </button>
+                    <div class="max-h-0 overflow-hidden transition-all duration-300 ease-in-out bg-slate-900/40">
+                        <div class="p-6 text-gray-400 text-sm leading-relaxed border-t border-gray-900">
+                            아닙니다. 코딩 한 줄 알지 못해도 쉽게 클릭 몇 번과 논리적인 연결 구성만으로 동작하는 완벽한 노코드 협업/자동화 툴들을 조합하여 진행합니다. 비전공자도 100% 본인만의 시스템 구축이 가능합니다.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Accordion 2 -->
+                <div class="border border-brand-cardBorder bg-brand-card rounded-xl overflow-hidden transition-all duration-300">
+                    <button class="w-full text-left p-6 flex justify-between items-center focus:outline-none" onclick="toggleFaq(this)">
+                        <span class="font-semibold text-white">강의 후 실제 리서치 툴의 유지 비용이 발생하나요?</span>
+                        <i class="fa-solid fa-chevron-down text-gray-400 transition-transform duration-300"></i>
+                    </button>
+                    <div class="max-h-0 overflow-hidden transition-all duration-300 ease-in-out bg-slate-900/40">
+                        <div class="p-6 text-gray-400 text-sm leading-relaxed border-t border-gray-900">
+                            기본적으로 무료 티어로 구축 및 실습이 가능하며, 대규모 데이터를 처리하거나 더 빠른 수집을 원하는 경우에만 선택적인 유료 옵션을 설명해 드립니다. 개인 업무용으로는 무료 수준으로 충분합니다.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Accordion 3 -->
+                <div class="border border-brand-cardBorder bg-brand-card rounded-xl overflow-hidden transition-all duration-300">
+                    <button class="w-full text-left p-6 flex justify-between items-center focus:outline-none" onclick="toggleFaq(this)">
+                        <span class="font-semibold text-white">시간이 바빠 라이브 교육을 놓치면 어떻게 하나요?</span>
+                        <i class="fa-solid fa-chevron-down text-gray-400 transition-transform duration-300"></i>
+                    </button>
+                    <div class="max-h-0 overflow-hidden transition-all duration-300 ease-in-out bg-slate-900/40">
+                        <div class="p-6 text-gray-400 text-sm leading-relaxed border-t border-gray-900">
+                            모든 수강생분들에게는 언제든 다시 볼 수 있는 복습 전용 녹화본과, 실제 세팅에 필요한 링크 모음집, 그리고 복제 가능한 템플릿 파일들을 무상으로 제공합니다.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Registration Section with Live Urgency Notification -->
+    <section id="apply" class="py-24 px-6 bg-gradient-to-br from-brand-dark via-slate-950 to-brand-dark relative border-t border-slate-900">
+        <!-- Urgent Notice Floating Alert (Dynamic) -->
+        <div id="liveAlert" class="fixed bottom-6 right-6 z-50 bg-brand-card/95 border border-blue-500/50 backdrop-blur-md px-4 py-3 rounded-xl shadow-xl flex items-center gap-3 transition-all duration-500 translate-y-20 opacity-0 pointer-events-none">
+            <div class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></div>
+            <span class="text-sm text-gray-300" id="liveAlertText">방금 방*환 님이 상담을 등록했습니다.</span>
+        </div>
+
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-12">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-purple-500/10 border border-purple-500/30 text-purple-400 text-xs font-semibold mb-4">
+                    실시간 잔여 공석: 4석
+                </div>
+                <h2 class="text-3xl md:text-5xl font-extrabold text-white">업무 환경을 오늘부로 영원히 바꾸세요</h2>
+                <p class="text-blue-200 mt-4 text-base md:text-lg">간단한 정보 입력 후, 사전 가이드와 무료 템플릿 패키지를 무료로 받아보세요.</p>
+            </div>
+
+            <div class="bg-brand-card/80 border border-brand-cardBorder p-8 md:p-12 rounded-3xl backdrop-blur-md relative overflow-hidden">
+                <form id="applyForm" onsubmit="handleFormSubmit(event)" class="space-y-6 relative z-10">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-300 mb-2">이름 *</label>
+                            <input type="text" required placeholder="홍길동" class="w-full bg-slate-900/80 border border-slate-800 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 rounded-xl px-4 py-3 text-white outline-none transition">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-300 mb-2">연락처 *</label>
+                            <input type="tel" required placeholder="010-1234-5678" class="w-full bg-slate-900/80 border border-slate-800 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 rounded-xl px-4 py-3 text-white outline-none transition">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-300 mb-2">이메일 주소 * (자료집 발송용)</label>
+                        <input type="email" required placeholder="name@company.com" class="w-full bg-slate-900/80 border border-slate-800 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 rounded-xl px-4 py-3 text-white outline-none transition">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-300 mb-2">가장 자동화하고 싶은 비즈니스 영역</label>
+                        <select class="w-full bg-slate-900/80 border border-slate-800 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 rounded-xl px-4 py-3 text-gray-400 outline-none transition">
+                            <option>경쟁사 일일 모니터링 자동화</option>
+                            <option>시장동향 및 글로벌 뉴스 자동 큐레이션</option>
+                            <option>원클릭 프레젠테이션/보고서 작성</option>
+                            <option>기타 (직접 작성)</option>
+                        </select>
+                    </div>
+
+                    <div class="flex items-start gap-3 pt-2">
+                        <input type="checkbox" required id="privacy" class="w-5 h-5 rounded bg-slate-900 border-slate-800 text-blue-500 focus:ring-0 cursor-pointer mt-0.5">
+                        <label for="privacy" class="text-xs text-gray-400 leading-relaxed cursor-pointer">
+                            [필수] 개인정보 수집 및 사전 혜택 수신에 동의합니다. 귀하가 신청하신 자료집과 교육 관련 혜택 메시지를 발송해 드립니다.
+                        </label>
+                    </div>
+
+                    <button type="submit" class="w-full py-4 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 text-white font-bold rounded-xl shadow-lg shadow-blue-500/20 transition-all transform hover:-translate-y-0.5 text-center text-lg mt-4">
+                        무료 사전 혜택 신청하고 얼리버드 대기하기
+                    </button>
+                </form>
+
+                <!-- Success Box (Hidden by default) -->
+                <div id="successBox" class="hidden text-center py-12 relative z-10">
+                    <div class="w-20 h-20 bg-emerald-500/10 text-emerald-400 rounded-full flex items-center justify-center mx-auto text-4xl mb-6 border border-emerald-500/30">
+                        <i class="fa-solid fa-check-double"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-2">신청이 정상적으로 완료되었습니다!</h3>
+                    <p class="text-gray-400 text-sm max-w-md mx-auto leading-relaxed">
+                        등록하신 이메일로 **"비즈니스 자동화 입문 가이드 PDF 파일"**을 순차 발송해 드리겠습니다. 세부 라이브 일정 및 접속 주소는 연락처로 실시간 공유됩니다.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 bg-brand-dark border-t border-gray-900 text-center text-gray-500 text-xs px-6">
+        <div class="max-w-5xl mx-auto space-y-4">
+            <div class="flex justify-center gap-6 text-gray-400 mb-4">
+                <a href="#problem" class="hover:text-white transition">기존의 문제</a>
+                <a href="#curriculum" class="hover:text-white transition">커리큘럼</a>
+                <a href="#calculator" class="hover:text-white transition">효율 시뮬레이터</a>
+                <a href="#faq" class="hover:text-white transition">고객 지원</a>
+            </div>
+            <p class="max-w-lg mx-auto leading-relaxed">
+                * 본 클래스는 기술 세팅 대행사가 아닙니다. 스스로 작동하는 AI 리서치 시스템 구조 설계 및 활용 기법 교육을 목적으로 운영됩니다.
+            </p>
+            <p>© 2026 비즈니스 자동화 마스터 클래스. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts for Interaction -->
+    <script>
+        // Interactive Productivity Calculator
+        const hoursRange = document.getElementById('hoursRange');
+        const rateRange = document.getElementById('rateRange');
+        const hoursVal = document.getElementById('hoursVal');
+        const rateVal = document.getElementById('rateVal');
+        
+        const totalSavings = document.getElementById('totalSavings');
+        const savedHours = document.getElementById('savedHours');
+
+        function updateCalculator() {
+            const hours = parseInt(hoursRange.value);
+            const rate = parseInt(rateRange.value);
+
+            hoursVal.textContent = hours + '시간';
+            rateVal.textContent = rate.toLocaleString() + '원';
+
+            // Calculate savings (90% of hours saved over 52 weeks in a year)
+            const annualSavedHours = Math.round(hours * 0.9 * 52);
+            const annualSavedMoney = annualSavedHours * rate;
+
+            savedHours.textContent = annualSavedHours + '시간';
+            totalSavings.textContent = annualSavedMoney.toLocaleString() + '원';
+        }
+
+        hoursRange.addEventListener('input', updateCalculator);
+        rateRange.addEventListener('input', updateCalculator);
+        
+        // Initial calc run
+        updateCalculator();
+
+        // FAQ Accordion Toggle
+        function toggleFaq(button) {
+            const content = button.nextElementSibling;
+            const icon = button.querySelector('i');
+            
+            // Check if active
+            if (content.style.maxHeight && content.style.maxHeight !== '0px') {
+                content.style.maxHeight = '0px';
+                icon.style.transform = 'rotate(0deg)';
+                button.parentElement.classList.remove('border-blue-500/40');
+            } else {
+                // Close other accordions first
+                const allContents = document.querySelectorAll('#faq .max-h-0');
+                const allIcons = document.querySelectorAll('#faq i.fa-chevron-down');
+                const allParents = document.querySelectorAll('#faq .overflow-hidden');
+                
+                allContents.forEach(c => c.style.maxHeight = '0px');
+                allIcons.forEach(i => i.style.transform = 'rotate(0deg)');
+                allParents.forEach(p => p.classList.remove('border-blue-500/40'));
+
+                // Open current
+                content.style.maxHeight = content.scrollHeight + 'px';
+                icon.style.transform = 'rotate(180deg)';
+                button.parentElement.classList.add('border-blue-500/40');
+            }
+        }
+
+        // Live Application Notifications
+        const randomNames = ['정*우', '김*수', '이*은', '최*현', '박*하', '강*훈', '한*희', '신*혜'];
+        const randomTypes = ['자료집 신청 완료', '얼리버드 대기 등록 완료', '상담 신청 완료'];
+        const liveAlert = document.getElementById('liveAlert');
+        const liveAlertText = document.getElementById('liveAlertText');
+
+        function showNotification() {
+            const randomName = randomNames[Math.floor(Math.random() * randomNames.length)];
+            const randomType = randomTypes[Math.floor(Math.random() * randomTypes.length)];
+            liveAlertText.textContent = `방금 ${randomName} 님이 ${randomType}`;
+            
+            // Slide in
+            liveAlert.classList.remove('translate-y-20', 'opacity-0');
+            liveAlert.classList.add('translate-y-0', 'opacity-100');
+
+            setTimeout(() => {
+                // Slide out
+                liveAlert.classList.remove('translate-y-0', 'opacity-100');
+                liveAlert.classList.add('translate-y-20', 'opacity-0');
+            }, 3500);
+        }
+
+        // Run notification loop periodically
+        setTimeout(showNotification, 3000);
+        setInterval(showNotification, 14000);
+
+        // Handle Application Form Submit (Simulated safe success state)
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            const form = document.getElementById('applyForm');
+            const successBox = document.getElementById('successBox');
+            
+            // Simple visual transition
+            form.classList.add('hidden');
+            successBox.classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
